@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>CorpHub Complete — Корпоративтік портал (Demo)</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="assets/logo.svg" class="logo" alt="CorpHub"/><div class="brand-info"><strong>CorpHub Complete</strong><small>Демo — оффлайн</small></div></div>
+    <nav class="nav">
+      <button data-view="dashboard" class="nav-btn">Дашборд</button>
+      <button data-view="directory" class="nav-btn">Қызметкерлер</button>
+      <button data-view="docs" class="nav-btn">Құжаттар</button>
+      <button data-view="hr" class="nav-btn">HR</button>
+      <button data-view="ann" class="nav-btn">Хабарландырулар</button>
+      <button data-view="analytics" class="nav-btn">Аналитика</button>
+      <button data-view="chat" class="nav-btn">Чат</button>
+      <button data-view="timetracking" class="nav-btn">TimeTrack</button>
+      <button data-view="profile" class="nav-btn">Профиль</button>
+    </nav>
+    <div class="user-area"><span id="user-name">Қонақ</span><button id="login-btn" class="primary">Кіру</button></div>
+  </header>
+
+  <main class="container">
+    <section id="dashboard" class="view active">
+      <h1>Қош келдіңіз, <span id="dash-user">Қонақ</span></h1>
+      <p class="muted">CorpHub Complete — толық статикалық демо. Барлық деректер браузер ішінде сақталады.</p>
+      <div class="widgets">
+        <div class="card"><h3>Соңғы хабарландырулар</h3><ul id="ann-short"></ul></div>
+        <div class="card"><h3>Статистика</h3><div id="stats"></div></div>
+        <div class="card"><h3>Жедел әрекеттер</h3><button id="go-docs" class="primary">Құжаттарға өту</button></div>
+      </div>
+    </section>
+
+    <section id="directory" class="view"><h2>Қызметкерлер</h2><div class="toolbar"><input id="search" placeholder="Іздеу..."/><select id="filter-dept"></select><button id="export-csv">CSV экспорт</button></div><div id="employee-list" class="grid"></div></section>
+
+    <section id="docs" class="view"><h2>Құжаттар</h2><div id="docs-list"></div><div class="panel"><input id="doc-title" placeholder="Атауы"/><textarea id="doc-body" placeholder="Мәтін..."></textarea><button id="add-doc" class="primary">Қосу</button></div></section>
+
+    <section id="hr" class="view"><h2>HR</h2><div id="leave-requests"></div><div class="panel"><input id="leave-type" placeholder="Демалыс түрі"/><input id="leave-from" type="date"/><input id="leave-to" type="date"/><textarea id="leave-reason" placeholder="Себеп..."></textarea><button id="submit-leave" class="primary">Жіберу</button></div></section>
+
+    <section id="ann" class="view"><h2>Хабарландырулар</h2><div id="ann-feed"></div><div id="new-ann-panel" class="panel hidden"><input id="ann-title" placeholder="Тақырып"/><textarea id="ann-body" placeholder="Мәтін..."></textarea><button id="post-ann" class="primary">Жариялау</button></div></section>
+
+    <section id="analytics" class="view"><h2>Аналитика</h2><div id="analytics-area" class="card">График (демо) — мұнда нақты жүйеде Chart.js қосылады.</div><button id="download-pdf" class="primary">PDF жүктеу (демо)</button></section>
+
+    <section id="chat" class="view"><h2>Чат (демо)</h2><div class="chat-box" id="chat-box"></div><div class="row"><input id="chat-input" placeholder="Хабарлама..."/><button id="chat-send" class="primary">Жіберу</button></div></section>
+
+    <section id="timetracking" class="view"><h2>Time Tracking</h2><button id="start-time" class="primary">Бастау</button><button id="stop-time">Тоқтату</button><div id="time-log" class="panel"></div></section>
+
+    <section id="profile" class="view"><h2>Профиль</h2><div class="panel"><p><strong>Аты:</strong> <span id="prof-name">Қонақ</span></p><p><strong>Роль:</strong> <span id="prof-role">guest</span></p></div></section>
+
+  </main>
+
+  <div id="modal" class="modal hidden"><div class="modal-card"><h3>Кіру</h3><input id="login-user" placeholder="Пайдаланушы"/><input id="login-pass" type="password" placeholder="Құпия сөз"/><div class="modal-actions"><button id="do-login" class="primary">Кіру</button><button id="close-modal">Жабу</button></div></div></div>
+
+  <footer class="footer"><small>CorpHub Complete — демо. © 2025</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
